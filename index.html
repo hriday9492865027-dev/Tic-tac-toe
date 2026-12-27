@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grid Arcade — Tic Tac Toe, Mega TTT &amp; Sudoku</title>
   <meta name="description" content="Play Classic Tic Tac Toe, Mega Tic Tac Toe, Mini Sudoku 3x3, and Classic Sudoku 9x9 in one clean, responsive web app." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Grid Arcade" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     *, *::before, *::after {
@@ -595,7 +605,8 @@
       border-radius: 0.65rem;
     }
     .paused-overlay.hidden,
-    .solved-banner.hidden {
+    .solved-banner.hidden,
+    .install-help.hidden {
       display: none;
     }
   </style>
@@ -614,11 +625,26 @@
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-install" type="button" class="action-btn primary" aria-label="Install Grid Arcade app" title="Install app for offline play">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="hidden sm:inline">Install App</span>
+            <span class="sm:hidden">Install</span>
+          </button>
           <button id="btn-sound" type="button" class="action-btn" aria-label="Toggle sound effects" title="Toggle sound">
             <span id="sound-icon" aria-hidden="true"></span>
             <span id="sound-label" class="hidden sm:inline">Sound On</span>
           </button>
         </div>
+      </div>
+
+      <!-- Dismissible PWA install hint banner (shown for iOS Safari / browsers without beforeinstallprompt) -->
+      <div id="install-help" class="install-help hidden rounded-xl px-4 py-3 bg-[var(--card)] border border-[var(--border)] flex items-start justify-between gap-3 text-xs sm:text-sm">
+        <p id="install-help-text" class="text-[var(--muted-foreground)] leading-relaxed m-0"></p>
+        <button id="install-help-close" type="button" class="action-btn px-2.5 py-1 text-xs shrink-0" aria-label="Dismiss install instructions">Got it</button>
       </div>
 
       <!-- Game Switcher Tabs -->
@@ -2588,6 +2614,79 @@
         if (activeGame === 's3') s3.handleKey(e);
         else if (activeGame === 's9') s9.handleKey(e);
       });
+
+      /* ---------------------------------------------------------
+         PWA: Service Worker & Install App Prompt
+      --------------------------------------------------------- */
+      const installBtn = document.getElementById('btn-install');
+      const installHelp = document.getElementById('install-help');
+      const installHelpText = document.getElementById('install-help-text');
+      const installHelpClose = document.getElementById('install-help-close');
+      let deferredPrompt = null;
+
+      function isStandalone() {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      }
+
+      if (installBtn && isStandalone()) {
+        installBtn.classList.add('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn && !isStandalone()) {
+          installBtn.classList.remove('hidden');
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        if (installHelp) installHelp.classList.add('hidden');
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          sfx.tap();
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            try {
+              const choice = await deferredPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                installBtn.classList.add('hidden');
+              }
+            } catch {}
+            deferredPrompt = null;
+            return;
+          }
+          if (!installHelp || !installHelpText) return;
+          const ua = navigator.userAgent || '';
+          const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+          if (isIOS) {
+            installHelpText.innerHTML = 'To install on iPhone or iPad: tap the <strong class="text-[var(--foreground)]">Share</strong> button in Safari, then choose <strong class="text-[var(--foreground)]">Add to Home Screen</strong>.';
+          } else {
+            installHelpText.innerHTML = 'To install Grid Arcade: open your browser menu (or look for the <strong class="text-[var(--foreground)]">Install</strong> icon in the address bar) and select <strong class="text-[var(--foreground)]">Install app</strong> or <strong class="text-[var(--foreground)]">Add to Home screen</strong>.';
+          }
+          installHelp.classList.remove('hidden');
+        });
+      }
+
+      if (installHelpClose && installHelp) {
+        installHelpClose.addEventListener('click', () => {
+          sfx.tap();
+          installHelp.classList.add('hidden');
+        });
+      }
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
     })();
   </script>
 </body>

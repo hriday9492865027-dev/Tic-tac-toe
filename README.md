@@ -1,6 +1,6 @@
 # Tic-tac-toe
 
-**Grid Arcade** is a single-file, responsive web app containing four classic logic and strategy games with light/dark theme support and optional sound effects.
+**Grid Arcade** is an installable Progressive Web App (PWA) containing four classic logic and strategy games with light/dark theme support, offline play, and optional sound effects.
 
 ## Games Included
 
@@ -9,6 +9,14 @@
 - **Sudoku 3×3**: Quick mini Sudoku (`1–3`, unique in every row and column) with **Easy / Medium / Hard** puzzles, timer + Pause, streak & solved counters, Notes, Undo, Erase, Hint, and Check Board.
 - **Sudoku 9×9**: Classic 9×9 Sudoku with unique-solution **Easy / Medium / Hard** puzzles (42, 33, and 26 clues), smart row/column/box/digit highlighting, live conflict and mistake tracking, **Pencil Notes** (plus one-click **Fill Pencil Notes**), auto-clearing peer notes, Undo, smart Hint, responsive mobile number pad, and full keyboard support (`1–9`, arrow keys, `N` for notes, `H` for hint, `Ctrl+Z` to undo).
 
-## Getting Started
+## Install as an App (PWA)
 
-Open `index.html` directly in any modern browser, or enable **GitHub Pages** on the `main` branch to play online.
+When deployed on HTTPS (such as **Vercel**):
+- **Android / Desktop (Chrome, Edge)**: Click the **Install App** button in the header (or the install icon in the address bar).
+- **iOS (Safari)**: Tap **Install App** for quick instructions, or use **Share → Add to Home Screen**.
+
+Once installed, Grid Arcade runs in standalone mode and caches its shell via `sw.js` so it works offline while pulling fresh updates automatically whenever you push new changes.
+
+## Deployment
+
+Includes `vercel.json` for zero-build static hosting on Vercel. Import this repository in Vercel and every push to `main` will automatically deploy.
