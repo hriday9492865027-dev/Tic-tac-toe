@@ -208,33 +208,56 @@
       animation: popIn 140ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Classic Tic Tac Toe board */
+    /* Classic Tic Tac Toe board — Neon Line Arcade */
     .ttt-board {
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 0.65rem;
+      gap: 0.45rem;
+      padding: 0.6rem;
       width: 100%;
-      max-width: 360px;
+      max-width: 480px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
+      border-radius: 1.15rem;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.14), transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(244, 63, 94, 0.13), transparent 55%),
+        #060913;
+      border: 2px solid rgba(34, 211, 238, 0.72);
+      box-shadow:
+        0 0 18px rgba(34, 211, 238, 0.25),
+        inset 0 0 22px rgba(14, 165, 233, 0.12);
+    }
+    @media (min-width: 480px) {
+      .ttt-board {
+        gap: 0.65rem;
+        padding: 0.9rem;
+        border-radius: 1.35rem;
+      }
     }
     .ttt-cell {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 1rem;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
+      border-radius: 0.85rem;
+      border: 2px solid rgba(34, 211, 238, 0.72);
+      background: rgba(8, 15, 32, 0.88);
+      box-shadow:
+        0 0 8px rgba(34, 211, 238, 0.35),
+        inset 0 0 10px rgba(34, 211, 238, 0.12);
       cursor: pointer;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 110ms ease;
-      padding: 18%;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 110ms ease;
+      padding: 15%;
     }
     .ttt-cell:hover:not(:disabled) {
-      background: var(--cell-hover);
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      background: rgba(14, 165, 233, 0.16);
+      border-color: #67e8f9;
+      box-shadow:
+        0 0 14px rgba(34, 211, 238, 0.65),
+        inset 0 0 14px rgba(34, 211, 238, 0.24);
       transform: translateY(-1px);
     }
     .ttt-cell:active:not(:disabled) {
@@ -244,16 +267,25 @@
       cursor: default;
     }
     .ttt-cell.x-cell {
-      background: var(--game-x-soft);
-      border-color: color-mix(in srgb, var(--game-x) 35%, var(--border));
+      background: rgba(14, 165, 233, 0.14);
+      border-color: #38bdf8;
+      box-shadow:
+        0 0 12px rgba(56, 189, 248, 0.58),
+        inset 0 0 14px rgba(56, 189, 248, 0.22);
     }
     .ttt-cell.o-cell {
-      background: var(--game-o-soft);
-      border-color: color-mix(in srgb, var(--game-o) 35%, var(--border));
+      background: rgba(244, 63, 94, 0.14);
+      border-color: #fb7185;
+      box-shadow:
+        0 0 12px rgba(251, 113, 133, 0.58),
+        inset 0 0 14px rgba(244, 63, 94, 0.22);
     }
     .ttt-cell.win-cell {
-      box-shadow: inset 0 0 0 2px var(--success);
-      background: var(--success-bg);
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.2);
+      box-shadow:
+        0 0 16px rgba(52, 211, 153, 0.8),
+        inset 0 0 18px rgba(52, 211, 153, 0.32);
     }
     .ttt-ghost {
       opacity: 0;
@@ -263,23 +295,53 @@
       height: 100%;
     }
     .ttt-cell:hover:not(:disabled) .ttt-ghost {
-      opacity: 0.28;
+      opacity: 0.38;
+    }
+    /* Neon glow strokes for X & O in Classic & Mega Tic Tac Toe */
+    .ttt-board .mark-svg line,
+    .mega-board .mark-svg line {
+      stroke: #38bdf8;
+      filter: drop-shadow(0 0 4px #22d3ee) drop-shadow(0 0 9px rgba(34, 211, 238, 0.72));
+    }
+    .ttt-board .mark-svg circle,
+    .mega-board .mark-svg circle {
+      stroke: #ff4d8d;
+      filter: drop-shadow(0 0 4px #fb7185) drop-shadow(0 0 9px rgba(244, 63, 94, 0.72));
+    }
+    .ttt-board .win-line-anim,
+    .mega-board .win-line-anim {
+      stroke: #34d399;
+      filter: drop-shadow(0 0 6px #34d399) drop-shadow(0 0 14px rgba(52, 211, 153, 0.85));
     }
 
-    /* Mega Tic Tac Toe */
+    /* Mega Tic Tac Toe — Neon Line Arcade */
     .mega-board {
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 0.45rem;
+      gap: 4px;
+      padding: 5px;
       width: 100%;
-      max-width: 510px;
+      max-width: 680px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
+      border-radius: 1rem;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.12), transparent 50%),
+        radial-gradient(circle at 82% 88%, rgba(244, 63, 94, 0.12), transparent 50%),
+        #060913;
+      border: 2px solid rgba(34, 211, 238, 0.7);
+      box-shadow:
+        0 0 18px rgba(34, 211, 238, 0.24),
+        inset 0 0 22px rgba(14, 165, 233, 0.12);
     }
-    @media (min-width: 480px) {
-      .mega-board { gap: 0.65rem; }
+    @media (min-width: 520px) {
+      .mega-board {
+        gap: 0.55rem;
+        padding: 0.7rem;
+        border-radius: 1.2rem;
+      }
     }
     .mega-subboard {
       position: relative;
@@ -287,63 +349,80 @@
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       gap: 2px;
-      padding: 4px;
-      border-radius: 0.75rem;
-      border: 1.5px solid var(--border);
-      background: var(--surface-elevated);
+      padding: 2.5px;
+      border-radius: 0.55rem;
+      border: 1.5px solid rgba(99, 102, 241, 0.45);
+      background: rgba(10, 16, 34, 0.9);
+      box-shadow: inset 0 0 8px rgba(99, 102, 241, 0.12);
       transition: border-color 180ms ease, background-color 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
     }
-    @media (min-width: 480px) {
+    @media (min-width: 520px) {
       .mega-subboard {
         gap: 3px;
-        padding: 6px;
-        border-radius: 0.85rem;
+        padding: 5px;
+        border-radius: 0.75rem;
+        border-width: 2px;
       }
     }
     .mega-subboard.active-target {
-      border-color: var(--primary);
-      background: var(--active-board-bg);
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+      border-color: #22d3ee;
+      background: rgba(8, 47, 73, 0.42);
+      box-shadow:
+        0 0 12px rgba(34, 211, 238, 0.72),
+        inset 0 0 12px rgba(34, 211, 238, 0.2);
     }
     .mega-subboard.inactive-board {
-      opacity: 0.62;
+      opacity: 0.52;
     }
     .mega-subboard.won-x {
-      background: var(--game-x-soft);
-      border-color: color-mix(in srgb, var(--game-x) 55%, var(--border));
+      background: rgba(14, 165, 233, 0.18);
+      border-color: #38bdf8;
+      box-shadow:
+        0 0 12px rgba(56, 189, 248, 0.6),
+        inset 0 0 14px rgba(56, 189, 248, 0.22);
       opacity: 1;
     }
     .mega-subboard.won-o {
-      background: var(--game-o-soft);
-      border-color: color-mix(in srgb, var(--game-o) 55%, var(--border));
+      background: rgba(244, 63, 94, 0.18);
+      border-color: #fb7185;
+      box-shadow:
+        0 0 12px rgba(251, 113, 133, 0.6),
+        inset 0 0 14px rgba(244, 63, 94, 0.22);
       opacity: 1;
     }
     .mega-subboard.won-d {
-      background: color-mix(in srgb, var(--muted-foreground) 12%, var(--card));
-      border-color: var(--border);
-      opacity: 0.85;
+      background: rgba(100, 116, 139, 0.18);
+      border-color: rgba(148, 163, 184, 0.55);
+      box-shadow: none;
+      opacity: 0.8;
     }
     .mega-cell {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 0.3rem;
-      border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
-      background: var(--card);
+      border-radius: 0.22rem;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      background: rgba(6, 10, 22, 0.94);
       cursor: pointer;
-      padding: 15%;
-      transition: background-color 110ms ease, border-color 110ms ease;
+      padding: 8%;
+      transition: background-color 110ms ease, border-color 110ms ease, box-shadow 110ms ease;
+    }
+    .mega-subboard.active-target .mega-cell {
+      border-color: rgba(56, 189, 248, 0.62);
+      box-shadow: inset 0 0 4px rgba(34, 211, 238, 0.14);
     }
     .mega-cell:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--primary) 16%, var(--card));
-      border-color: var(--primary);
+      background: rgba(34, 211, 238, 0.22);
+      border-color: #67e8f9;
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
     }
     .mega-cell:disabled {
       cursor: default;
     }
     .mega-cell.last-move {
-      box-shadow: inset 0 0 0 2px var(--warning);
+      border-color: #facc15 !important;
+      box-shadow: inset 0 0 0 1.5px #facc15, 0 0 8px rgba(250, 204, 21, 0.65) !important;
     }
     .mega-overlay {
       position: absolute;
@@ -351,44 +430,47 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 0.68rem;
-      background: color-mix(in srgb, var(--card) 74%, transparent);
+      border-radius: 0.5rem;
+      background: rgba(6, 9, 19, 0.72);
       pointer-events: none;
-      padding: 18%;
+      padding: 14%;
       animation: popIn 180ms ease;
     }
     .mega-subboard.won-x .mega-overlay {
-      background: color-mix(in srgb, var(--game-x) 14%, color-mix(in srgb, var(--card) 72%, transparent));
+      background: rgba(6, 28, 48, 0.74);
     }
     .mega-subboard.won-o .mega-overlay {
-      background: color-mix(in srgb, var(--game-o) 16%, color-mix(in srgb, var(--card) 72%, transparent));
+      background: rgba(46, 10, 24, 0.74);
+    }
+    .mega-subboard.won-d .mega-overlay span {
+      color: #cbd5e1;
     }
 
-    /* Sudoku grids */
+    /* Sudoku grids — Larger edge-to-edge sizing */
     .sudoku-board-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       width: 100%;
-      max-width: 310px;
+      max-width: 420px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
-      border: 2px solid var(--foreground);
-      border-radius: 0.75rem;
+      border: 2.5px solid var(--foreground);
+      border-radius: 0.85rem;
       overflow: hidden;
       background: var(--border);
-      gap: 1.5px;
+      gap: 2px;
     }
     .sudoku-board-9 {
       display: grid;
       grid-template-columns: repeat(9, 1fr);
       grid-template-rows: repeat(9, 1fr);
       width: 100%;
-      max-width: 486px;
+      max-width: 620px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
-      border: 2px solid var(--foreground);
-      border-radius: 0.65rem;
+      border: 2.5px solid var(--foreground);
+      border-radius: 0.75rem;
       overflow: hidden;
       background: var(--card);
     }
@@ -410,7 +492,7 @@
     .sudoku-board-9 .sudoku-cell {
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      font-size: clamp(1rem, 3.8vw, 1.45rem);
+      font-size: clamp(1.1rem, 4.4vw, 1.65rem);
       font-weight: 500;
     }
     .sudoku-board-9 .sudoku-cell.box-right {
@@ -423,7 +505,7 @@
     .sudoku-board-9 .sudoku-cell.edge-bottom { border-bottom: none; }
 
     .sudoku-board-3 .sudoku-cell {
-      font-size: clamp(1.9rem, 8vw, 2.7rem);
+      font-size: clamp(2.4rem, 11vw, 3.4rem);
       font-weight: 500;
     }
 
@@ -615,15 +697,21 @@
     .snl-stage {
       position: relative;
       width: 100%;
-      max-width: 520px;
+      max-width: 660px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
-      border-radius: 1rem;
+      border-radius: 0.75rem;
       overflow: hidden;
-      border: 3px solid color-mix(in srgb, var(--foreground) 22%, var(--border));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), inset 0 0 0 1px color-mix(in srgb, var(--card) 40%, transparent);
+      border: 2px solid color-mix(in srgb, var(--foreground) 24%, var(--border));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), inset 0 0 0 1px color-mix(in srgb, var(--card) 40%, transparent);
       background: var(--card);
       user-select: none;
+    }
+    @media (min-width: 520px) {
+      .snl-stage {
+        border-radius: 1rem;
+        border-width: 3px;
+      }
     }
     .snl-grid {
       display: grid;
@@ -637,7 +725,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: flex-start;
-      padding: 6% 8%;
+      padding: 5% 6%;
       border-right: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
       border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
       font-variant-numeric: tabular-nums;
@@ -661,15 +749,15 @@
       box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--error) 45%, transparent);
     }
     .snl-tile-num {
-      font-size: clamp(8px, 1.9vw, 11px);
+      font-size: clamp(9.5px, 2.5vw, 12.5px);
       font-weight: 700;
       line-height: 1;
-      color: color-mix(in srgb, var(--foreground) 72%, transparent);
+      color: color-mix(in srgb, var(--foreground) 78%, transparent);
       position: relative;
       z-index: 3;
       padding: 1px 2.5px;
       border-radius: 3px;
-      background: color-mix(in srgb, var(--card) 58%, transparent);
+      background: color-mix(in srgb, var(--card) 62%, transparent);
     }
     .snl-tile.goal-tile .snl-tile-num,
     .snl-tile.start-tile .snl-tile-num {
@@ -678,7 +766,7 @@
       padding: 0;
     }
     .snl-tile.goal-tile {
-      padding-top: 8%;
+      padding-top: 7%;
     }
     .snl-crown {
       position: absolute;
@@ -705,8 +793,8 @@
     }
     .snl-token {
       position: absolute;
-      width: 7.4%;
-      height: 7.4%;
+      width: 8%;
+      height: 8%;
       transform: translate(-50%, -50%);
       transition: left 170ms cubic-bezier(0.22, 1, 0.36, 1), top 170ms cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -892,9 +980,9 @@
   </style>
 </head>
 <body class="antialiased">
-  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5">
+  <div class="max-w-6xl mx-auto px-1.5 sm:px-5 py-2.5 sm:py-6 space-y-3 sm:space-y-5">
     <!-- Top Header -->
-    <header class="flex flex-col gap-3">
+    <header class="flex flex-col gap-2.5 px-1 sm:px-0">
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] leading-tight">
@@ -951,7 +1039,7 @@
       <!-- ==================== 1. CLASSIC TIC TAC TOE ==================== -->
       <section id="panel-ttt" role="tabpanel" aria-labelledby="tab-ttt" class="panel-enter">
         <div class="game-layout">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-5 space-y-3.5 sm:space-y-5">
             <!-- Status header -->
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="ttt-status" class="flex items-center gap-2 text-sm sm:text-base font-semibold text-[var(--foreground)]">
@@ -965,7 +1053,7 @@
             <div id="ttt-board" class="ttt-board" aria-label="Tic Tac Toe board"></div>
 
             <!-- Score strip -->
-            <div class="grid grid-cols-3 gap-2 pt-1 max-w-[360px] mx-auto w-full text-center">
+            <div class="grid grid-cols-3 gap-2 pt-1 max-w-[480px] mx-auto w-full text-center">
               <div class="rounded-xl py-2 px-2 border border-[var(--border)] bg-[var(--background)]">
                 <div class="text-xs font-semibold" style="color: var(--game-x);">Player X</div>
                 <div id="ttt-score-x" class="text-lg font-bold tabular-nums">0</div>
@@ -1024,7 +1112,7 @@
       <!-- ==================== 2. MEGA TIC TAC TOE ==================== -->
       <section id="panel-mega" role="tabpanel" aria-labelledby="tab-mega" class="hidden panel-enter">
         <div class="game-layout wide-board">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-5 space-y-3 sm:space-y-4">
             <!-- Status header -->
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="space-y-0.5 min-w-0">
@@ -1109,7 +1197,7 @@
       <!-- ==================== 3. SUDOKU 3x3 ==================== -->
       <section id="panel-s3" role="tabpanel" aria-labelledby="tab-s3" class="hidden panel-enter">
         <div class="game-layout">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-5 space-y-3.5 sm:space-y-4">
             <!-- Top info bar -->
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-3 text-xs sm:text-sm">
@@ -1132,7 +1220,7 @@
             </div>
 
             <!-- Grid wrapper -->
-            <div class="relative max-w-[310px] mx-auto w-full">
+            <div class="relative max-w-[420px] mx-auto w-full">
               <div id="s3-board" class="sudoku-board-3" aria-label="Sudoku 3 by 3 board"></div>
               <div id="s3-paused-overlay" class="paused-overlay hidden">
                 <div class="text-sm font-semibold">Game Paused</div>
@@ -1177,7 +1265,7 @@
       <!-- ==================== 4. SUDOKU 9x9 ==================== -->
       <section id="panel-s9" role="tabpanel" aria-labelledby="tab-s9" class="hidden panel-enter">
         <div class="game-layout wide-board">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 space-y-3 sm:space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-5 space-y-3 sm:space-y-4">
             <!-- Top info bar -->
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
@@ -1200,7 +1288,7 @@
             </div>
 
             <!-- Grid wrapper -->
-            <div class="relative max-w-[486px] mx-auto w-full">
+            <div class="relative max-w-[620px] mx-auto w-full">
               <div id="s9-board" class="sudoku-board-9" aria-label="Sudoku 9 by 9 board"></div>
               <div id="s9-paused-overlay" class="paused-overlay hidden">
                 <div class="text-sm font-semibold">Game Paused</div>
@@ -1263,7 +1351,7 @@
       <!-- ==================== 5. SNAKES & LADDERS ==================== -->
       <section id="panel-snl" role="tabpanel" aria-labelledby="tab-snl" class="hidden panel-enter">
         <div class="game-layout wide-board">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 space-y-3 sm:space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-5 space-y-3 sm:space-y-4">
             <!-- Status header -->
             <div class="flex items-center justify-between gap-2">
               <div class="space-y-0.5 min-w-0">
@@ -1293,7 +1381,7 @@
             </div>
 
             <!-- Compact Dice Bar (mobile & quick play right below board) -->
-            <div class="flex items-center justify-between gap-2.5 sm:gap-3 pt-1 max-w-[520px] mx-auto w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3 sm:px-3.5 py-2.5">
+            <div class="flex items-center justify-between gap-2.5 sm:gap-3 pt-1 max-w-[660px] mx-auto w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-3 sm:px-3.5 py-2.5">
               <button id="snl-die-btn" type="button" class="snl-die-btn" aria-label="Roll dice" title="Click to roll dice"></button>
               <div class="flex-1 min-w-0 space-y-0.5">
                 <div id="snl-last-roll-label" class="text-xs sm:text-sm font-semibold text-[var(--foreground)] leading-tight">Ready to roll</div>
