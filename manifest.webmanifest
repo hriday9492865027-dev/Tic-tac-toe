@@ -1,7 +1,7 @@
 {
-  "name": "Grid Arcade — Tic Tac Toe & Sudoku",
+  "name": "Grid Arcade — Board & Logic Games",
   "short_name": "Grid Arcade",
-  "description": "Play Classic Tic Tac Toe, Mega Tic Tac Toe, Sudoku 3×3, and Sudoku 9×9 offline or online.",
+  "description": "Play Tic Tac Toe, Mega Tic Tac Toe, Sudoku 3×3, Sudoku 9×9, and Snakes & Ladders (vs Computer & 2 Players) offline or online.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

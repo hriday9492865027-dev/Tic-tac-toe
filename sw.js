@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grid-arcade-v1';
+const CACHE_NAME = 'grid-arcade-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
